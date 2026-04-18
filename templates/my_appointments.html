@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Appointments - NutriVision</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2ecc71;
+            --primary-dark: #27ae60;
+            --secondary: #2c3e50;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --bg-light: #f8fafc;
+            --shadow-sm: 0 4px 10px rgba(0,0,0,0.03);
+            --shadow-md: 0 8px 20px rgba(0,0,0,0.06);
+            --shadow-lg: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        body { 
+            font-family: 'Poppins', 'Segoe UI', sans-serif; 
+            background-color: var(--bg-light); 
+            margin: 0; 
+            color: var(--text-main);
+            font-size: 15px; 
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* --- NAVBAR --- */
+        .navbar { 
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 5%; 
+            box-shadow: var(--shadow-sm); 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 100;
+            border-bottom: 1px solid rgba(0,0,0,0.02);
+        }
+        .logo { font-size: 22px; font-weight: 800; color: var(--secondary); display: flex; align-items: center; gap: 8px;}
+        .logo i { color: var(--primary); }
+        
+        .nav-links a { 
+            text-decoration: none; 
+            color: var(--text-muted); 
+            margin-left: 25px; 
+            font-weight: 500; 
+            transition: 0.2s ease; 
+        }
+        .nav-links a:hover { color: var(--primary); }
+
+        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+        
+        .page-header {
+            display: flex; justify-content: space-between; align-items: flex-end;
+            border-bottom: 2px solid #edf2f7; padding-bottom: 15px; margin-bottom: 25px;
+        }
+        .page-header h2 { margin: 0; color: var(--secondary); font-size: 1.8em; font-weight: 700; }
+        
+        .btn-back {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.95em;
+            transition: 0.2s ease;
+        }
+        .btn-back:hover { color: var(--primary); transform: translateX(-3px); }
+
+        /* --- TABLE DESIGN --- */
+        .table-container {
+            background: white; border-radius: 16px; box-shadow: var(--shadow-sm);
+            border: 1px solid #edf2f7; overflow: hidden;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th { 
+            text-align: left; padding: 15px 20px; background: #f8fafc; 
+            color: var(--text-muted); font-weight: 600; font-size: 0.85em; 
+            text-transform: uppercase; letter-spacing: 0.5px;
+            border-bottom: 2px solid #edf2f7;
+        }
+        td { padding: 18px 20px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+        tr:hover td { background-color: #f8fafc; }
+        tr:last-child td { border-bottom: none; }
+
+        /* --- DOCTOR INFO ALIGNMENT --- */
+        .doc-info { display: flex; align-items: center; gap: 12px; }
+        .doc-icon {
+            width: 40px; height: 40px; background: #f0fdf4; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--primary); font-size: 1.2em; flex-shrink: 0;
+        }
+
+        /* --- STATUS BADGES --- */
+        .badge { padding: 6px 12px; border-radius: 20px; font-weight: 600; font-size: 0.85em; display: inline-flex; align-items: center; gap: 6px; }
+        .badge-pending { background: #fffbeb; color: #d97706; border: 1px solid #fde68a; }
+        .badge-completed { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
+        .badge-rescheduled { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
+        .badge-cancelled { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+
+        /* --- BUTTONS --- */
+        .btn-cancel { 
+            background: #fef2f2; color: #ef4444; border: 1px solid #fecaca; 
+            padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 0.9em; font-weight: 600; 
+            transition: 0.2s ease; display: inline-flex; align-items: center; gap: 6px; font-family: 'Poppins', sans-serif;
+        }
+        .btn-cancel:hover { background: #ef4444; color: white; border-color: #ef4444; box-shadow: 0 4px 10px rgba(239, 68, 68, 0.2); }
+        
+        .btn-rx { 
+            background: linear-gradient(135deg, #2ecc71, #27ae60) !important; 
+            color: #ffffff !important; 
+            border: none !important; 
+            padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 0.9em; font-weight: 600; 
+            transition: 0.2s ease; display: inline-flex; align-items: center; gap: 6px; font-family: 'Poppins', sans-serif;
+            box-shadow: 0 2px 6px rgba(46, 204, 113, 0.2);
+        }
+        .btn-rx:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 4px 12px rgba(46, 204, 113, 0.4); 
+            filter: brightness(1.05);
+        }
+
+        .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+        
+        /* --- PRESCRIPTION MODAL --- */
+        .modal-overlay { 
+            display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; 
+            background-color: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); 
+            justify-content: center; align-items: center; 
+        }
+        .modal-content { 
+            background: white; padding: 0; border-radius: 16px; width: 500px; max-width: 90%; 
+            box-shadow: var(--shadow-lg); position: relative; animation: modalFadeIn 0.2s ease-out;
+            overflow: hidden;
+        }
+        .modal-header {
+            background: #f8fafc; padding: 25px 30px; border-bottom: 1px solid #edf2f7;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .modal-body { padding: 30px; }
+        .close-btn { color: #94a3b8; font-size: 24px; font-weight: bold; cursor: pointer; transition: 0.2s; line-height: 1; }
+        .close-btn:hover { color: #ef4444; }
+
+        @keyframes modalFadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="/" class="logo" style="text-decoration: none;"><i class="fas fa-leaf"></i> NutriVision</a>
+        <div class="nav-links">
+            <a href="/">Find Doctors</a>
+            <a href="/my_appointments" style="color: var(--primary); font-weight: 600;">My Appointments</a>
+            <a href="/logout" style="color: #ef4444;">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="page-header">
+            <h2>📅 My Booking History</h2>
+            <a href="/" class="btn-back"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+        </div>
+
+        {% if appointments %}
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date & Time</th>
+                        <th>Doctor</th>
+                        <th>Notes / Reason</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appt in appointments %}
+                    <tr>
+                        <td>
+                            {% if appt.status == 'Rescheduled' and appt.get('rescheduled_date') %}
+                                <div style="opacity: 0.5; text-decoration: line-through; margin-bottom: 8px;">
+                                    <strong style="color: var(--secondary); font-size: 0.9em; display: block; margin-bottom: 2px;">{{ appt.date }}</strong>
+                                    <span style="color: var(--text-muted); font-size: 0.85em;"><i class="far fa-clock"></i> {{ appt.time }}</span>
+                                </div>
+                                <div style="background: #eff6ff; padding: 6px 12px; border-radius: 8px; border-left: 3px solid #3b82f6;">
+                                    <span style="display: block; font-size: 0.75em; color: #3b82f6; font-weight: 700; text-transform: uppercase; margin-bottom: 2px;">New Time</span>
+                                    <strong style="color: #1e40af; font-size: 1.05em; display: block; margin-bottom: 2px;">{{ appt.rescheduled_date }}</strong>
+                                    <span style="color: #2563eb; font-size: 0.9em;"><i class="far fa-clock"></i> {{ appt.rescheduled_time }}</span>
+                                </div>
+                                
+                            {% elif appt.status == 'Rescheduled' %}
+                                <div style="background: #eff6ff; padding: 6px 12px; border-radius: 8px; border-left: 3px solid #3b82f6;">
+                                    <span style="display: block; font-size: 0.75em; color: #3b82f6; font-weight: 700; text-transform: uppercase; margin-bottom: 2px;">Updated Time</span>
+                                    <strong style="color: #1e40af; font-size: 1.05em; display: block; margin-bottom: 2px;">{{ appt.date }}</strong>
+                                    <span style="color: #2563eb; font-size: 0.9em;"><i class="far fa-clock"></i> {{ appt.time }}</span>
+                                </div>
+                                
+                            {% else %}
+                                <strong style="color: var(--secondary); font-size: 1.05em; display: block; margin-bottom: 2px;">{{ appt.date }}</strong>
+                                <span style="color: var(--text-muted); font-size: 0.9em;"><i class="far fa-clock"></i> {{ appt.time }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="doc-info">
+                                <div class="doc-icon"><i class="fas fa-user-md"></i></div>
+                                <div>
+                                    <strong style="color: var(--secondary); font-size: 1.05em; display: block;">Dr. {{ appt.doctor_name }}</strong>
+                                    <span style="font-size: 0.85em; color: var(--text-muted);">{{ appt.specialization }}</span>
+                                </div>
+                            </div>
+                        </td>
+                        
+                        <td style="color: var(--text-muted); font-size: 0.95em;">
+                            {{ appt.notes }}
+                        </td>
+                        
+                        <td>
+                            {% if appt.status == 'Pending' %}
+                                <span class="badge badge-pending"><i class="fas fa-hourglass-half"></i> Pending</span>
+                            {% elif appt.status == 'Completed' %}
+                                <span class="badge badge-completed"><i class="fas fa-check-circle"></i> Completed</span>
+                            {% elif appt.status == 'Rescheduled' %}
+                                <span class="badge badge-rescheduled"><i class="fas fa-calendar-alt"></i> Rescheduled</span>
+                            {% elif appt.status == 'Cancelled' %}
+                                <span class="badge badge-cancelled"><i class="fas fa-times-circle"></i> Cancelled</span>
+                            {% else %}
+                                <span class="badge" style="background: #f1f5f9; color: #475569;">{{ appt.status }}</span>
+                            {% endif %}
+                        </td>
+                        
+                        <td>
+                            {% if appt.status == 'Pending' or appt.status == 'Rescheduled' %}
+                                <form action="/cancel_appointment" method="POST" style="margin: 0;">
+                                    <input type="hidden" name="appointment_id" value="{{ appt.id }}">
+                                    <button type="submit" class="btn-cancel"><i class="fas fa-times"></i> Cancel</button>
+                                </form>
+                            {% elif appt.status == 'Completed' %}
+                            <button class="btn-rx" onclick="openPrescriptionModal('{{ appt.diagnosis | replace("'", "\\'") }}', '{{ appt.medicine | replace("'", "\\'") }}', '{{ appt.dosage | replace("'", "\\'") }}', '{{ appt.duration | replace("'", "\\'") }}')">
+                                <i class="fas fa-file-medical"></i> View Rx
+                            </button>
+                            {% else %}
+                                <span style="color: #cbd5e1; font-size: 0.9em;">—</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <div class="empty-state">
+                <i class="far fa-calendar-times" style="font-size: 4em; color: #e2e8f0; margin-bottom: 15px;"></i>
+                <h3 style="color: var(--secondary); margin-bottom: 5px;">No appointments found.</h3>
+                <p>Go back to the dashboard to book your first doctor visit!</p>
+                <a href="/" class="btn-rx" style="margin-top: 15px; text-decoration: none;">Find a Specialist</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <div id="rxModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="color: var(--primary-dark); margin: 0; font-size: 1.3em; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-prescription-bottle-alt"></i> Official Prescription
+                </h3>
+                <span class="close-btn" onclick="closeRxModal()">&times;</span>
+            </div>
+            
+            <div class="modal-body">
+                <div style="margin-bottom: 25px;">
+                    <strong style="color: var(--secondary); font-size: 0.9em; text-transform: uppercase; letter-spacing: 0.5px;">Diagnosis / Doctor's Notes</strong>
+                    <p id="rxDiagnosis" style="color: var(--text-main); background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid #edf2f7; margin-top: 8px; line-height: 1.6; font-size: 0.95em;"></p>
+                </div>
+                
+                <div style="background: #f0fdf4; padding: 20px; border-radius: 12px; border: 1px solid #bbf7d0; position: relative;">
+                    <i class="fas fa-pills" style="position: absolute; right: 20px; top: 20px; font-size: 3em; color: #2ecc71; opacity: 0.1;"></i>
+                    
+                    <strong style="color: #166534; font-size: 0.9em; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 15px;">Prescribed Medication</strong>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 12px;">
+                        <div>
+                            <span style="color: #166534; font-size: 0.85em; display: block;">Medicine Name</span>
+                            <span id="rxMedicine" style="color: var(--secondary); font-weight: 700; font-size: 1.1em;"></span>
+                        </div>
+                        <div>
+                            <span style="color: #166534; font-size: 0.85em; display: block;">Dosage</span>
+                            <span id="rxDosage" style="color: var(--secondary); font-weight: 600; font-size: 1.05em;"></span>
+                        </div>
+                    </div>
+                    
+                    <div style="border-top: 1px solid #bbf7d0; padding-top: 12px;">
+                        <span style="color: #166534; font-size: 0.85em; display: block;">Duration</span>
+                        <span id="rxDuration" style="color: var(--secondary); font-weight: 600; font-size: 1em;"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    function formatPrescriptionList(dataString) {
+        if (!dataString || dataString === 'None') return 'N/A';
+        // Split the string at our secret '|' separator and join with HTML line breaks!
+        let items = dataString.split('|');
+        return items.join('<br><br>'); 
+    }
+
+    function openPrescriptionModal(diagnosis, medicine, dosage, duration) {
+        document.getElementById('rxDiagnosis').innerText = diagnosis && diagnosis !== 'None' ? diagnosis : 'No additional notes provided by the doctor.';
+        
+        // Using innerHTML instead of innerText so the <br> tags actually render as line breaks!
+        document.getElementById('rxMedicine').innerHTML = formatPrescriptionList(medicine);
+        document.getElementById('rxDosage').innerHTML = formatPrescriptionList(dosage);
+        document.getElementById('rxDuration').innerHTML = formatPrescriptionList(duration);
+        
+        document.getElementById('rxModal').style.display = 'flex';
+    }
+    
+    function closeRxModal() {
+        document.getElementById('rxModal').style.display = 'none';
+    }
+
+    // Close if user clicks outside the modal
+    window.onclick = function(event) {
+        const modal = document.getElementById('rxModal');
+        if (event.target == modal) {
+            modal.style.display = 'none';
+        }
+    }
+</script>
+
+</body>
+</html>

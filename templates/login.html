@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - NutriVision</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            /* Deep blue gradient matching the image */
+            background: linear-gradient(135deg, #35c609 0%, #043279 100%); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+            position: relative;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* Abstract Background Elements to simulate 3D shapes */
+        .bg-shape-1 {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #3b82f6, transparent 60%);
+            opacity: 0.6;
+            z-index: 0;
+            filter: blur(40px);
+        }
+        
+        .bg-shape-2 {
+            position: absolute;
+            bottom: -20%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, #2563eb, transparent 60%);
+            opacity: 0.5;
+            z-index: 0;
+            filter: blur(50px);
+        }
+
+        /* --- THE BACK BUTTON --- */
+        .back-btn {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            background: white;
+            color: #1e392a;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 10px 24px;
+            border-radius: 50px;
+            border: 2px solid #e0e7e3;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 10;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .back-btn:hover { 
+            border-color: #2ecc71; 
+            color: #2ecc71;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        /* --- THE GLASSMORPHISM CARD --- */
+        .glass-card { 
+            background: rgba(255, 255, 255, 0.1); 
+            backdrop-filter: blur(12px); 
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2); 
+            padding: 40px; 
+            border-radius: 20px; 
+            width: 100%;
+            max-width: 400px; 
+            box-shadow: 0 25px 45px rgba(0,0,0,0.2); 
+            z-index: 1;
+            transition: all 0.4s ease;
+        }
+
+        .logo-text {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: -5px;
+            color: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        h2 { 
+            margin-top: 0;
+            margin-bottom: 25px; 
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        /* --- FORM INPUTS --- */
+        .input-group {
+            margin-bottom: 18px;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        input { 
+            width: 100%; 
+            padding: 12px 15px; 
+            background: white;
+            border: none; 
+            border-radius: 8px; 
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+        input::placeholder { color: #aaa; }
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Show regex failure visually */
+        input:invalid:not(:placeholder-shown) {
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.5);
+        }
+
+        .forgot-pass {
+            display: block;
+            text-align: left;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 11px;
+            text-decoration: none;
+            margin-top: 6px;
+            margin-bottom: 20px;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .forgot-pass:hover { color: white; text-decoration: underline; }
+
+        /* --- SIGN IN BUTTON --- */
+        button[type="submit"] { 
+            width: 100%; 
+            padding: 14px; 
+            background: #0f172a;
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 15px; 
+            font-weight: 600; 
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.2s ease;
+        }
+        button[type="submit"]:hover { 
+            background: #1e293b;
+            transform: translateY(-2px);
+        }
+
+        /* --- DIVIDER --- */
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 25px 0;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .divider span {
+            padding: 0 10px;
+        }
+
+        /* --- SOCIAL BUTTONS --- */
+        .social-login {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+        .social-btn {
+            flex: 1;
+            background: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+        .social-btn:hover { background: #f1f5f9; transform: translateY(-2px); }
+
+        /* --- REGISTER LINK --- */
+        .register-text { 
+            text-align: center; 
+            color: rgba(255, 255, 255, 0.7); 
+            font-size: 13px;
+            margin: 0;
+            transition: all 0.3s ease;
+        }
+        .register-text a { 
+            color: white; 
+            font-weight: 600; 
+            text-decoration: none; 
+        }
+        .register-text a:hover { text-decoration: underline; }
+
+        /* --- MODAL STYLES --- */
+        .modal-overlay { 
+            display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; 
+            background-color: rgba(15, 23, 42, 0.6); backdrop-filter: blur(6px); 
+            justify-content: center; align-items: center; 
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .modal-overlay.show { opacity: 1; }
+
+        .modal-content-msg { 
+            background: white; padding: 40px 30px; border-radius: 16px; width: 400px; max-width: 90%; 
+            text-align: center; color: #333;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3); position: relative; 
+            transform: scale(0.95) translateY(20px); opacity: 0; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-overlay.show .modal-content-msg { transform: scale(1) translateY(0); opacity: 1; }
+
+        /* Hide elements dynamically */
+        .hidden {
+            display: none !important;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div id="flashModal" class="modal-overlay show" style="display: flex; opacity: 1;" onclick="closeFlashModal(event)">
+                <div class="modal-content-msg" style="opacity: 1; transform: scale(1) translateY(0);">
+                    <div style="width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 35px; margin: 0 auto 20px; 
+                        {% if category == 'error' %}background: #fee2e2; color: #ef4444;{% else %}background: #dcfce7; color: #22c55e;{% endif %}">
+                        <i class="fas {% if category == 'error' %}fa-exclamation-triangle{% else %}fa-check-circle{% endif %}"></i>
+                    </div>
+                    <h3 style="margin-top: 0; margin-bottom: 10px; font-size: 1.5em; color: #1e293b;">
+                        {% if category == 'error' %}Notice{% else %}Success{% endif %}
+                    </h3>
+                    <p style="color: #64748b; font-size: 1em; margin-bottom: 30px;">{{ message }}</p>
+                    
+                    <button type="button" style="width: 100%; padding: 12px; border-radius: 8px; font-weight: 600; {% if category == 'error' %}background: #ef4444;{% else %}background: #2ecc71;{% endif %} border: none; color: white; cursor: pointer; transition: 0.2s;" onclick="document.getElementById('flashModal').style.display='none'">OK</button>
+                </div>
+            </div>
+            {% endfor %}
+            <script>
+                function closeFlashModal(event) {
+                    if (event.target.id === 'flashModal') {
+                        document.getElementById('flashModal').style.display = 'none';
+                    }
+                }
+            </script>
+        {% endif %}
+    {% endwith %}
+
+    <div class="bg-shape-1"></div>
+    <div class="bg-shape-2"></div>
+
+    <a href="/" class="back-btn"><i class="fas fa-arrow-left"></i> Back</a>
+
+    <div class="glass-card">
+        <div class="logo-text"><i class="fas fa-leaf" style="color: #2ecc71;"></i> NutriVision</div>
+        <h2 id="formTitle">Login</h2>
+
+        <form id="authForm" action="/login" method="POST">
+            
+            <div class="input-group">
+                <label>Email</label>
+                <div class="input-wrapper">
+                    <input type="email" name="email" id="emailInput" placeholder="username@gmail.com" required>
+                </div>
+            </div>
+            
+            <div class="input-group" id="loginPasswordGroup">
+                <label>Password</label>
+                <div class="input-wrapper">
+                    <input type="password" name="password" id="loginPasswordInput" placeholder="Password" required>
+                </div>
+                <a class="forgot-pass" onclick="toggleChangePassword()">Change Password?</a>
+            </div>
+
+            <div id="changePasswordGroups" class="hidden">
+                <div class="input-group">
+                    <label>Current Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" name="current_password" id="currentPasswordInput" placeholder="Verify current password">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>New Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" name="new_password" id="newPasswordInput" placeholder="Enter new password"
+                               pattern="(?=.*[A-Za-z])(?=.*\d)(?=.*[\W_]).{8,}"
+                               title="Must be at least 8 characters long, containing letters, numbers, and symbols.">
+                    </div>
+                    <small style="color: rgba(255,255,255,0.6); font-size: 11px; margin-top: 4px; display: block;">
+                        At least 8 chars, including letters, numbers & symbols.
+                    </small>
+                </div>
+
+                <div class="input-group">
+                    <label>Confirm New Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" name="confirm_password" id="confirmPasswordInput" placeholder="Re-enter new password">
+                    </div>
+                </div>
+                
+                <a class="forgot-pass" onclick="toggleLogin()">Back to Login</a>
+            </div>
+
+            <button type="submit" id="submitBtn">Sign in</button>
+        </form>
+        
+        <div class="divider" id="socialDivider">
+            <span>or continue with</span>
+        </div>
+
+        <div class="social-login" id="socialButtons">
+            <a href="https://accounts.google.com" target="_blank" class="social-btn">
+                <i class="fab fa-google" style="color: #DB4437;"></i>
+            </a>
+            
+            <a href="https://github.com/login" target="_blank" class="social-btn">
+                <i class="fab fa-github" style="color: #333;"></i>
+            </a>
+            
+            <a href="https://www.facebook.com/login" target="_blank" class="social-btn">
+                <i class="fab fa-facebook" style="color: #4267B2;"></i>
+            </a>
+        </div>
+
+        <p class="register-text" id="registerText">Don't have an account? <a href="/register">Register for free</a></p>
+    </div>
+
+    <script>
+        // --- FORM TOGGLE LOGIC ---
+        function toggleChangePassword() {
+            // Update Title and Button
+            document.getElementById('formTitle').innerText = "Change Password";
+            document.getElementById('submitBtn').innerText = "Update & Sign In";
+            
+            // Change the form action to point to the new Python route
+            document.getElementById('authForm').action = "/change_password";
+
+            // Hide Login Elements
+            document.getElementById('loginPasswordGroup').classList.add('hidden');
+            document.getElementById('loginPasswordInput').required = false;
+            
+            document.getElementById('socialDivider').classList.add('hidden');
+            document.getElementById('socialButtons').classList.add('hidden');
+            document.getElementById('registerText').classList.add('hidden');
+
+            // Show Change Password Elements and make them required
+            document.getElementById('changePasswordGroups').classList.remove('hidden');
+            document.getElementById('currentPasswordInput').required = true;
+            document.getElementById('newPasswordInput').required = true;
+            document.getElementById('confirmPasswordInput').required = true;
+        }
+
+        function toggleLogin() {
+            // Revert Title and Button
+            document.getElementById('formTitle').innerText = "Login";
+            document.getElementById('submitBtn').innerText = "Sign in";
+            
+            // Revert form action back to standard login
+            document.getElementById('authForm').action = "/login";
+
+            // Show Login Elements and make required
+            document.getElementById('loginPasswordGroup').classList.remove('hidden');
+            document.getElementById('loginPasswordInput').required = true;
+            
+            document.getElementById('socialDivider').classList.remove('hidden');
+            document.getElementById('socialButtons').classList.remove('hidden');
+            document.getElementById('registerText').classList.remove('hidden');
+
+            // Hide Change Password Elements and remove requirement
+            document.getElementById('changePasswordGroups').classList.add('hidden');
+            document.getElementById('currentPasswordInput').required = false;
+            document.getElementById('newPasswordInput').required = false;
+            document.getElementById('confirmPasswordInput').required = false;
+            
+            // Clear the password fields so they are empty if the user toggles back
+            document.getElementById('currentPasswordInput').value = "";
+            document.getElementById('newPasswordInput').value = "";
+            document.getElementById('confirmPasswordInput').value = "";
+        }
+    </script>
+</body>
+</html>

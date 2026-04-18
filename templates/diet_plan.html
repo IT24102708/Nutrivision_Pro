@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Your AI Diet Plan - NutriVision</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2ecc71;
+            --primary-dark: #27ae60;
+            --primary-gradient: linear-gradient(135deg, #2ecc71, #27ae60);
+            --secondary: #2c3e50;
+            --text-main: #333333;
+            --text-muted: #64748b;
+            --bg-light: #f4f7f6;
+            --shadow-sm: 0 4px 10px rgba(0,0,0,0.05);
+            --shadow-md: 0 8px 20px rgba(0,0,0,0.08);
+            --shadow-lg: 0 15px 35px rgba(0,0,0,0.1);
+            --danger: #ef4444;
+        }
+
+        body { 
+            font-family: 'Poppins', 'Segoe UI', sans-serif; 
+            background: var(--bg-light); 
+            margin: 0; 
+            padding: 30px 20px; 
+            color: var(--text-main);
+            font-size: 15px; 
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-up { opacity: 0; animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+
+        .container { max-width: 1100px; margin: 0 auto; }
+        
+        .btn-back {
+            display: inline-flex; align-items: center; gap: 8px;
+            margin-bottom: 20px; color: var(--text-muted); 
+            text-decoration: none; font-weight: 600; font-size: 0.95em;
+            transition: 0.2s ease;
+        }
+        .btn-back:hover { color: var(--primary); transform: translateX(-3px); }
+
+        /* --- HEADER SECTION --- */
+        .plan-header {
+            background: var(--primary-gradient);
+            color: white; 
+            padding: 35px 40px; 
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(46, 204, 113, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .plan-header::after {
+            content: '\f073'; 
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 20px;
+            top: -30px;
+            font-size: 12em;
+            color: white;
+            opacity: 0.1;
+            transform: rotate(10deg);
+            pointer-events: none;
+        }
+        
+        .header-top {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            position: relative; z-index: 2;
+        }
+        .header-top h1 { margin: 0; font-size: 2.2em; font-weight: 700; letter-spacing: -0.5px;}
+        
+        .stats-bar {
+            display: flex; justify-content: center; gap: 40px; margin-top: 30px;
+            background: rgba(255,255,255,0.15); padding: 15px; border-radius: 12px;
+            backdrop-filter: blur(5px);
+            position: relative; z-index: 2;
+        }
+        .stat-item { text-align: center; flex: 1; }
+        .stat-val { font-size: 1.5em; font-weight: 700; line-height: 1.2;}
+        .stat-label { font-size: 0.85em; opacity: 0.9; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;}
+
+        .status-badge {
+            padding: 10px 20px; border-radius: 30px; font-weight: 700; font-size: 1em; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); display: inline-flex; align-items: center; gap: 8px;
+        }
+
+        /* --- WEEKLY GRID --- */
+        .week-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        
+        .day-card {
+            background: white; border-radius: 16px; overflow: hidden;
+            box-shadow: var(--shadow-sm); border: 1px solid #edf2f7;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .day-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: rgba(46, 204, 113, 0.2);}
+        
+        .day-title {
+            background: #f8fafc; color: var(--secondary); padding: 15px;
+            text-align: center; font-weight: 700; font-size: 1.15em;
+            border-bottom: 2px solid #edf2f7; text-transform: uppercase; letter-spacing: 1px;
+        }
+        
+        .meal-row {
+            padding: 18px 20px; border-bottom: 1px solid #f1f5f9;
+            display: flex; flex-direction: column; gap: 6px;
+            position: relative;
+        }
+        .meal-row:last-child { border-bottom: none; }
+        
+        .meal-label { font-size: 0.85em; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 6px;}
+        .meal-name { font-size: 1.1em; font-weight: 600; color: var(--secondary); line-height: 1.3;}
+        .meal-cal { font-size: 0.9em; color: #f59e0b; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;}
+        
+        /* Recipe Button */
+        .btn-view-recipe {
+            background: #f0fdf4; color: var(--primary-dark); border: 1px solid #bbf7d0; 
+            padding: 6px 14px; border-radius: 20px; cursor: pointer; font-size: 0.85em; font-weight: 600; 
+            margin-top: 8px; width: fit-content; transition: 0.2s ease; display: flex; align-items: center; gap: 6px;
+            font-family: 'Poppins', sans-serif;
+        }
+        .btn-view-recipe:hover { background: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 4px 10px rgba(46, 204, 113, 0.2);}
+
+        /* Delete Button */
+        .btn-delete {
+            background: #fef2f2; color: #ef4444; border: 1px solid #fecaca; 
+            padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; 
+            margin-bottom: 25px; box-shadow: var(--shadow-sm); transition: 0.2s ease;
+            display: inline-flex; align-items: center; gap: 8px; font-family: 'Poppins', sans-serif; font-size: 0.95em;
+        }
+        .btn-delete:hover { background: #ef4444; color: white; border-color: #ef4444; box-shadow: 0 4px 10px rgba(239, 68, 68, 0.2);}
+
+        /* --- MODALS --- */
+        .modal-overlay {
+            display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; 
+            background-color: rgba(15, 23, 42, 0.5); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            justify-content: center; align-items: center;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .modal-overlay.show { opacity: 1; }
+
+        .modal-container {
+            background: white; padding: 35px 40px; border-radius: 16px; width: 100%; max-width: 600px; 
+            max-height: 85vh; overflow-y: auto; box-shadow: var(--shadow-lg); 
+            position: relative; transform: scale(0.95) translateY(20px); opacity: 0;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-overlay.show .modal-container { transform: scale(1) translateY(0); opacity: 1; }
+
+        .modal-close {
+            position: absolute; right: 25px; top: 20px; color: #94a3b8; font-size: 28px; 
+            font-weight: bold; cursor: pointer; transition: 0.2s; line-height: 1;
+        }
+        .modal-close:hover { color: #ef4444; }
+
+        /* Custom Scrollbar for Modal */
+        .modal-container::-webkit-scrollbar { width: 8px; }
+        .modal-container::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
+        .modal-container::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center;" class="animate-up">
+        <a href="/home" class="btn-back"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+    </div>
+
+    <div class="plan-header animate-up delay-1">
+        <div class="header-top">
+            <div>
+                <h1 style="margin: 0;"><i class="fas fa-calendar-check" style="margin-right: 10px;"></i>Your Weekly Diet Plan</h1>
+                <p style="margin: 5px 0 0 0; opacity: 0.9; font-size: 1.05em; font-weight: 400;">Customized for <strong>{{ user.name }}</strong> • <i class="fas fa-fire"></i> <strong>{{ "%.0f"|format(calories) }}</strong> Daily Calories</p>
+            </div>
+            
+            <div>
+                {% if plan_status == 'Verified' %}
+                    <span class="status-badge" style="background: white; color: var(--primary-dark);">
+                        <i class="fas fa-check-circle"></i> Verified by Nutritionist
+                    </span>
+                {% else %}
+                    <span class="status-badge" style="background: #f59e0b; color: white;">
+                        <i class="fas fa-hourglass-half"></i> Pending Review
+                    </span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-val">{{ user.diet_goal }}</div>
+                <div class="stat-label">Goal</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-val">{{ user.diet_preference or 'Balanced' }}</div>
+                <div class="stat-label">Diet Type</div>
+            </div>
+        </div>
+    </div>
+
+    <div style="display: flex; justify-content: flex-end;" class="animate-up delay-1">
+        <button type="button" class="btn-delete" onclick="openDeleteModal()">
+            <i class="fas fa-trash-alt"></i> Delete This Plan
+        </button>
+    </div>
+
+    <div class="week-grid animate-up delay-2">
+        {% for day, meals in plan.items() %}
+        <div class="day-card">
+            <div class="day-title">{{ day }}</div>
+            
+            <div class="meal-row">
+                <div class="meal-label"><i class="fas fa-coffee" style="color: #d35400;"></i> Breakfast</div>
+                <div class="meal-name">{{ meals.breakfast.name.title() }}</div>
+                <div class="meal-cal">🔥 {{ meals.breakfast.calories }} kcal</div>
+                <button class="btn-view-recipe" onclick="openRecipeModal('{{ meals.breakfast.name.title() | replace("'", "\\'") }}', '{{ meals.breakfast.ingredients | replace("'", "\\'") }}', '{{ meals.breakfast.steps | replace("'", "\\'") }}')">
+                    <i class="fas fa-list-ul"></i> View Recipe
+                </button>
+            </div>
+            
+            <div class="meal-row">
+                <div class="meal-label"><i class="fas fa-utensils" style="color: #27ae60;"></i> Lunch</div>
+                <div class="meal-name">{{ meals.lunch.name.title() }}</div>
+                <div class="meal-cal">🔥 {{ meals.lunch.calories }} kcal</div>
+                <button class="btn-view-recipe" onclick="openRecipeModal('{{ meals.lunch.name.title() | replace("'", "\\'") }}', '{{ meals.lunch.ingredients | replace("'", "\\'") }}', '{{ meals.lunch.steps | replace("'", "\\'") }}')">
+                    <i class="fas fa-list-ul"></i> View Recipe
+                </button>
+            </div>
+            
+            <div class="meal-row">
+                <div class="meal-label"><i class="fas fa-moon" style="color: #2980b9;"></i> Dinner</div>
+                <div class="meal-name">{{ meals.dinner.name.title() }}</div>
+                <div class="meal-cal">🔥 {{ meals.dinner.calories }} kcal</div>
+                <button class="btn-view-recipe" onclick="openRecipeModal('{{ meals.dinner.name.title() | replace("'", "\\'") }}', '{{ meals.dinner.ingredients | replace("'", "\\'") }}', '{{ meals.dinner.steps | replace("'", "\\'") }}')">
+                    <i class="fas fa-list-ul"></i> View Recipe
+                </button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div id="recipeModal" class="modal-overlay" onclick="closeOnOutsideClick(event, 'recipeModal')">
+    <div class="modal-container">
+        <span class="modal-close" onclick="closeRecipeModal()">&times;</span>
+        
+        <h2 id="modalRecipeName" style="color: var(--secondary); margin-top: 0; border-bottom: 2px solid #f1f5f9; padding-bottom: 15px; font-weight: 700; font-size: 1.6em;">Recipe Name</h2>
+        
+        <h4 style="color: #ea580c; margin-bottom: 8px; font-weight: 700; font-size: 1.1em; display: flex; align-items: center; gap: 8px;"><i class="fas fa-shopping-basket"></i> Ingredients</h4>
+        <p id="modalRecipeIngredients" style="color: var(--secondary); font-size: 0.95em; line-height: 1.6; margin-top: 0; padding: 15px; background: #fff7ed; border-radius: 8px; border: 1px solid #ffedd5; font-weight: 500;"></p>
+        
+        <h4 style="color: #0284c7; margin-bottom: 8px; margin-top: 25px; font-weight: 700; font-size: 1.1em; display: flex; align-items: center; gap: 8px;"><i class="fas fa-fire-burner"></i> Cooking Steps</h4>
+        <p id="modalRecipeSteps" style="color: var(--secondary); line-height: 1.7; white-space: pre-wrap; margin-top: 0; padding: 15px 20px; background: #f0f9ff; border-radius: 8px; border: 1px solid #e0f2fe; font-size: 0.95em; font-weight: 400;"></p>
+    </div>
+</div>
+
+<div id="deleteModal" class="modal-overlay" onclick="closeOnOutsideClick(event, 'deleteModal')">
+    <div class="modal-container" style="max-width: 400px; text-align: center; padding: 40px 30px;">
+        <div style="width: 70px; height: 70px; background: #fee2e2; color: #ef4444; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; margin: 0 auto 20px;">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <h3 style="color: var(--secondary); margin-top: 0; margin-bottom: 10px; font-size: 1.5em;">Delete Diet Plan?</h3>
+        <p style="color: var(--text-muted); font-size: 1em; margin-bottom: 30px;">Are you sure you want to delete this weekly diet plan? You will need to generate a new one.</p>
+        
+        <div style="display: flex; gap: 15px; justify-content: center;">
+            <button type="button" style="width: 100%; padding: 12px; border-radius: 8px; font-weight: 600; background: #f1f5f9; border: 1px solid #e2e8f0; color: var(--text-muted); cursor: pointer; transition: 0.2s;" onclick="closeDeleteModal()">Cancel</button>
+            
+            <button type="button" id="confirmDeleteBtn" style="width: 100%; padding: 12px; border-radius: 8px; font-weight: 600; background: #ef4444; border: none; color: white; cursor: pointer; box-shadow: 0 4px 10px rgba(239,68,68,0.3); transition: 0.2s;" onclick="executeDelete()">Yes, Delete</button>
+        </div>
+    </div>
+</div>
+
+<div id="successModal" class="modal-overlay" style="z-index: 2000;">
+    <div class="modal-container" style="max-width: 400px; text-align: center; padding: 40px 30px;">
+        <div style="width: 70px; height: 70px; background: #dcfce7; color: #22c55e; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 35px; margin: 0 auto 20px;">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h3 style="color: var(--secondary); margin-top: 0; margin-bottom: 10px; font-size: 1.5em;">Success</h3>
+        <p style="color: var(--text-muted); font-size: 1em; margin-bottom: 30px;">Diet Plan Deleted! You can generate a new one.</p>
+        
+        <button type="button" style="width: 100%; padding: 12px; border-radius: 8px; font-weight: 600; background: var(--primary); border: none; color: white; cursor: pointer; box-shadow: 0 4px 10px rgba(46, 204, 113, 0.3); transition: 0.2s;" onclick="window.location.href='/home'">OK</button>
+    </div>
+</div>
+
+<script>
+    // General Modal Functions for smooth transitions
+    function showModal(modalId) {
+        const modal = document.getElementById(modalId);
+        modal.style.display = 'flex';
+        setTimeout(() => modal.classList.add('show'), 10);
+    }
+
+    function hideModal(modalId) {
+        const modal = document.getElementById(modalId);
+        modal.classList.remove('show');
+        setTimeout(() => modal.style.display = 'none', 300);
+    }
+
+    // Recipe Modal Logic
+    function openRecipeModal(name, ingredients, steps) {
+        document.getElementById('modalRecipeName').textContent = name;
+        let cleanIngredients = ingredients.replace(/[\[\]']/g, '');
+        let cleanSteps = steps.replace(/[\[\]']/g, '').replace(/,/g, ' \n• ');
+        document.getElementById('modalRecipeIngredients').textContent = cleanIngredients || "Ingredients not specified in dataset.";
+        if (cleanSteps && cleanSteps !== "nan" && cleanSteps !== "None") {
+            document.getElementById('modalRecipeSteps').textContent = "• " + cleanSteps;
+        } else {
+            document.getElementById('modalRecipeSteps').textContent = "Simple preparation: Cook ingredients thoroughly and serve warm.";
+        }
+        showModal('recipeModal');
+    }
+
+    function closeRecipeModal() { hideModal('recipeModal'); }
+    function openDeleteModal() { showModal('deleteModal'); }
+    function closeDeleteModal() { hideModal('deleteModal'); }
+
+    // REAL-WORLD DELETION LOGIC (Using Background Fetch)
+    function executeDelete() {
+        const btn = document.getElementById('confirmDeleteBtn');
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Deleting...';
+        btn.style.pointerEvents = 'none'; // Prevent double clicking
+
+        // Talk to the python route smoothly in the background
+        fetch('/delete_diet_plan', {
+            method: 'POST'
+        }).then(response => response.json())
+          .then(data => {
+              if (data.status === 'success') {
+                  // Hide confirmation modal, show beautiful success modal!
+                  closeDeleteModal();
+                  setTimeout(() => showModal('successModal'), 300);
+              } else {
+                  alert("Error deleting plan. Please try again.");
+                  btn.innerHTML = 'Yes, Delete';
+                  btn.style.pointerEvents = 'auto';
+              }
+          }).catch(error => {
+              console.error("Error:", error);
+          });
+    }
+
+    // Handles clicking the background to close modals (prevents closing success modal)
+    function closeOnOutsideClick(event, modalId) {
+        if(event.target.id === modalId && modalId !== 'successModal') {
+            hideModal(modalId);
+        }
+    }
+</script>
+
+</body>
+</html>

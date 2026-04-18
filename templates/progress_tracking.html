@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Progress Tracking - NutriVision</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #2ecc71;
+            --secondary: #2c3e50;
+            --track-gradient: linear-gradient(135deg, #a855f7, #7e22ce); 
+            --track-hover: linear-gradient(135deg, #b062fa, #8b28de);
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --bg-light: #f8fafc;
+            --shadow-sm: 0 4px 10px rgba(0,0,0,0.03);
+            --shadow-md: 0 8px 20px rgba(0,0,0,0.06);
+            --shadow-lg: 0 15px 35px rgba(0,0,0,0.1);
+            --shadow-hover: 0 12px 25px rgba(0,0,0,0.08);
+        }
+
+        body { 
+            font-family: 'Poppins', 'Segoe UI', sans-serif; 
+            background-color: var(--bg-light); 
+            margin: 0; 
+            color: var(--text-main);
+            font-size: 15px; 
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes floatIdle {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .animate-up { opacity: 0; animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+
+        /* --- NAVBAR & ANIMATED BACK BUTTON --- */
+        .navbar { 
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 15px 5%; 
+            box-shadow: var(--shadow-sm); 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 100;
+            border-bottom: 1px solid rgba(0,0,0,0.02);
+            transition: all 0.3s ease;
+        }
+        .logo { font-size: 22px; font-weight: 800; color: var(--secondary); text-decoration: none; display: flex; align-items: center; gap: 8px; transition: transform 0.3s ease;}
+        .logo:hover { transform: scale(1.02); }
+        .logo i { color: var(--primary); }
+        
+        /* The New Animated Back Button */
+        .back-btn { 
+            background: white;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 8px 20px;
+            border-radius: 50px;
+            border: 2px solid #e2e8f0;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+        .back-btn:hover { 
+            border-color: var(--primary); 
+            color: var(--primary);
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.15);
+            transform: translateX(-3px);
+        }
+        .back-btn i {
+            transition: transform 0.3s ease;
+        }
+        .back-btn:hover i {
+            transform: translateX(-4px); /* Arrow slides backwards slightly */
+        }
+
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        
+        .page-header { margin-bottom: 25px; border-bottom: 2px solid #edf2f7; padding-bottom: 15px;}
+        .page-header h2 { margin: 0; color: var(--secondary); font-size: 1.8em; font-weight: 700; display: flex; align-items: center; gap: 10px;}
+
+        /* --- LAYOUT GRIDS --- */
+        .tracking-grid { display: grid; grid-template-columns: 1fr 2.5fr; gap: 25px; align-items: start; }
+        .bp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        
+        /* --- PANELS --- */
+        .input-panel, .chart-panel, .history-panel { 
+            background: white; padding: 25px; border-radius: 16px; 
+            box-shadow: var(--shadow-sm); border: 1px solid #edf2f7;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .input-panel:hover, .history-panel:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+        .input-panel h3, .history-panel h3 { 
+            margin-top: 0; color: var(--secondary); font-size: 1.2em; font-weight: 700;
+            border-bottom: 2px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 20px;
+        }
+        .chart-panel { padding: 20px; display: flex; align-items: center; justify-content: center; }
+        .chart-panel:hover { box-shadow: var(--shadow-hover); }
+        .history-panel { margin-top: 25px; }
+
+        /* --- FORMS & INPUTS --- */
+        label { font-weight: 600; color: var(--secondary); font-size: 0.85em; display: block; margin-top: 15px; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;}
+        input { 
+            width: 100%; padding: 12px; border: 2px solid #e2e8f0; 
+            border-radius: 8px; box-sizing: border-box; font-family: 'Poppins', sans-serif;
+            font-size: 0.95em; transition: all 0.3s ease; background: #f8fafc;
+        }
+        input:focus { outline: none; border-color: #a855f7; background: white; box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15); }
+
+        /* --- BUTTONS --- */
+        .btn-log { 
+            width: 100%; background: var(--track-gradient); color: white; 
+            padding: 14px; border: none; border-radius: 8px; cursor: pointer; 
+            font-weight: 600; font-family: 'Poppins', sans-serif; font-size: 1em;
+            margin-top: 25px; transition: all 0.3s ease; box-shadow: 0 4px 10px rgba(168, 85, 247, 0.2);
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .btn-log:hover { background: var(--track-hover); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(168, 85, 247, 0.35); }
+        .btn-log:active { transform: translateY(0); }
+
+        .btn-edit { background: #fffbeb; color: #d97706; border: 1px solid #fde68a; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85em; transition: 0.2s ease; display: inline-flex; align-items: center; gap: 5px; font-family: inherit;}
+        .btn-edit:hover { background: #fef3c7; border-color: #fcd34d; transform: translateY(-1px); }
+        
+        .btn-del { background: #fef2f2; color: #ef4444; border: 1px solid #fecaca; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85em; transition: 0.2s ease; display: inline-flex; align-items: center; gap: 5px; margin-left: 5px; font-family: inherit;}
+        .btn-del:hover { background: #fee2e2; border-color: #fca5a5; transform: translateY(-1px); }
+
+        /* --- TABLE --- */
+        table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 10px; }
+        th { text-align: left; padding: 12px 15px; background: #f8fafc; color: var(--text-muted); font-weight: 600; font-size: 0.85em; text-transform: uppercase; border-bottom: 2px solid #edf2f7; }
+        td { padding: 15px; border-bottom: 1px solid #f1f5f9; color: var(--secondary); vertical-align: middle; transition: background-color 0.2s ease; }
+        tr { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        tr:hover td { background-color: #f8fafc; }
+        tr:hover { transform: scale(1.01); box-shadow: 0 2px 8px rgba(0,0,0,0.04); position: relative; z-index: 10; border-radius: 8px;}
+        tr:last-child td { border-bottom: none; }
+
+        /* --- MODAL --- */
+        .modal { 
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            justify-content: center; align-items: center; z-index: 1000;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .modal.show { opacity: 1; }
+        
+        .modal-content { 
+            background: white; padding: 35px; border-radius: 16px; width: 400px; position: relative; 
+            box-shadow: var(--shadow-lg); transform: scale(0.95) translateY(20px); opacity: 0;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal.show .modal-content { transform: scale(1) translateY(0); opacity: 1; }
+        
+        .close { position: absolute; top: 20px; right: 25px; font-size: 28px; font-weight: bold; cursor: pointer; color: #94a3b8; transition: 0.2s; line-height: 1;}
+        .close:hover { color: #ef4444; transform: rotate(90deg); }
+        
+        .empty-state-icon { font-size: 3.5em; color: #e2e8f0; margin-bottom: 15px; animation: floatIdle 3s ease-in-out infinite; }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="/" class="logo"><i class="fas fa-leaf"></i> NutriVision</a>
+        <div class="nav-links">
+            <a href="/" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="page-header animate-up">
+            <h2><i class="fas fa-chart-line" style="color: #a855f7;"></i> Vitals Tracker</h2>
+        </div>
+        
+        <div class="tracking-grid">
+            
+            <div class="input-panel animate-up delay-1">
+                <h3><i class="fas fa-plus-circle" style="color: #a855f7; margin-right: 5px;"></i> Add New Log</h3>
+                <form action="/add_health_log" method="POST">
+                    <label>Date</label>
+                    <input type="date" name="date" id="logDate" required value="{{ today }}">
+
+                    <label>Weight (kg)</label>
+                    <input type="number" step="0.1" min="10" max="200" name="weight" value="{{ current_weight }}" required title="Please enter a valid weight between 10 and 200 kg.">
+
+                    <label>Blood Sugar (mg/dL)</label>
+                    <input type="number" step="1" min="40" max="500" name="blood_sugar" placeholder="e.g. 95" required title="Please enter a valid blood sugar level between 40 and 500 mg/dL.">
+
+                    <label>Blood Pressure (mmHg)</label>
+                    <div class="bp-grid">
+                        <input type="number" min="70" max="250" name="systolic" placeholder="Systolic (120)" required title="Please enter a valid systolic pressure between 70 and 250 mmHg.">
+                        <input type="number" min="40" max="150" name="diastolic" placeholder="Diastolic (80)" required title="Please enter a valid diastolic pressure between 40 and 150 mmHg.">
+                    </div>
+
+                    <button type="submit" class="btn-log"><i class="fas fa-save"></i> Save Log</button>
+                </form>
+            </div>
+
+            <div class="chart-panel animate-up delay-2">
+                <canvas id="healthChart"></canvas>
+            </div>
+        </div>
+
+        <div class="history-panel animate-up delay-3">
+            <h3><i class="fas fa-history" style="color: var(--text-muted); margin-right: 5px;"></i> History Logs</h3>
+            {% if logs %}
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Weight</th>
+                            <th>Blood Sugar</th>
+                            <th>BP (Sys/Dia)</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for log in logs %}
+                        <tr>
+                            <td><strong style="color: var(--secondary);">{{ log.date }}</strong></td>
+                            <td>{{ log.weight }} kg</td>
+                            <td>
+                                {% if log.blood_sugar %}
+                                    <span style="color: #e67e22; font-weight: 600;">{{ log.blood_sugar }} <small style="color:#94a3b8;">mg/dL</small></span>
+                                {% else %}
+                                    <span style="color: #cbd5e1;">—</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if log.systolic and log.diastolic %}
+                                    <span style="color: #3498db; font-weight: 600;">{{ log.systolic }} <small style="color:#94a3b8;">/</small> {{ log.diastolic }}</span>
+                                {% else %} 
+                                    <span style="color: #cbd5e1;">—</span> 
+                                {% endif %}
+                            </td>
+                            <td>
+                                <button type="button" class="btn-edit" onclick="openEditModal('{{ log.id }}', '{{ log.weight }}', '{{ log.blood_sugar }}', '{{ log.systolic }}', '{{ log.diastolic }}')">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                
+                                <button type="button" class="btn-del" onclick="openDeleteModal('{{ log.id }}')">
+                                    <i class="fas fa-trash-alt"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+                <div style="text-align: center; padding: 40px 20px; color: var(--text-muted);">
+                    <i class="fas fa-clipboard-list empty-state-icon"></i>
+                    <p style="margin: 0; font-size: 1.1em; color: #94a3b8;">No health logs recorded yet.<br>Start tracking your vitals today!</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div id="editModal" class="modal" onclick="closeOnOutsideClick(event, 'editModal')">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditModal()">&times;</span>
+            <h3 style="color: #d97706; margin-top: 0; border-bottom: 2px solid #fef3c7; padding-bottom: 10px; margin-bottom: 20px;">
+                <i class="fas fa-edit"></i> Edit Log
+            </h3>
+            
+            <form action="/edit_health_log" method="POST">
+                <input type="hidden" name="log_id" id="edit_id">
+                
+                <label>Weight (kg)</label>
+                <input type="number" step="0.1" min="10" max="200" name="weight" id="edit_weight" required title="Please enter a valid weight between 10 and 200 kg.">
+
+                <label>Blood Sugar (mg/dL)</label>
+                <input type="number" name="blood_sugar" id="edit_sugar" min="40" max="500" required title="Please enter a valid blood sugar level between 40 and 500 mg/dL.">
+
+                <label>Blood Pressure (mmHg)</label>
+                <div class="bp-grid">
+                    <input type="number" name="systolic" id="edit_sys" placeholder="Systolic" min="70" max="250" required title="Please enter a valid systolic pressure between 70 and 250 mmHg.">
+                    <input type="number" name="diastolic" id="edit_dia" placeholder="Diastolic" min="40" max="150" required title="Please enter a valid diastolic pressure between 40 and 150 mmHg.">
+                </div>
+
+                <button type="submit" class="btn-log" style="background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 10px rgba(245, 158, 11, 0.2);">
+                    <i class="fas fa-sync-alt"></i> Update Log
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="deleteModal" class="modal" onclick="closeOnOutsideClick(event, 'deleteModal')">
+        <div class="modal-content" style="width: 350px; text-align: center; padding: 30px;">
+            <div style="width: 65px; height: 65px; background: #fee2e2; color: #ef4444; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 15px;">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h3 style="color: var(--secondary); margin-top: 0; margin-bottom: 10px; font-size: 1.4em;">Delete Log?</h3>
+            <p style="color: var(--text-muted); font-size: 0.95em; margin-bottom: 25px;">This action cannot be undone. Are you sure you want to remove this health log?</p>
+            
+            <form action="/delete_log" method="POST">
+                <input type="hidden" name="log_id" id="delete_id">
+                <div style="display: flex; gap: 12px; justify-content: center;">
+                    <button type="button" class="btn-edit" style="width: 100%; justify-content: center; padding: 12px; background: #f1f5f9; border-color: #e2e8f0; color: var(--text-muted); font-size: 1em;" onclick="closeDeleteModal()">Cancel</button>
+                    <button type="submit" class="btn-del" style="width: 100%; justify-content: center; padding: 12px; background: #ef4444; color: white; border: none; box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3); font-size: 1em;">Yes, Delete</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. ENHANCED CHART CODE ---
+        const ctx = document.getElementById('healthChart').getContext('2d');
+        const dates = {{ dates|tojson }};
+        const weights = {{ weight_data|tojson }};
+        const sysData = {{ sys_data|tojson }};
+        const diaData = {{ dia_data|tojson }};
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: dates,
+                datasets: [
+                    { 
+                        label: 'Weight (kg)', 
+                        data: weights, 
+                        borderColor: '#94a3b8', 
+                        backgroundColor: 'rgba(148, 163, 184, 0.1)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#ffffff',
+                        pointBorderColor: '#94a3b8',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        tension: 0.4, 
+                        yAxisID: 'y' 
+                    },
+                    { 
+                        label: 'Systolic BP', 
+                        data: sysData, 
+                        borderColor: '#ef4444', 
+                        backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#ffffff',
+                        pointBorderColor: '#ef4444',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        tension: 0.4, 
+                        yAxisID: 'y1' 
+                    },
+                    { 
+                        label: 'Diastolic BP', 
+                        data: diaData, 
+                        borderColor: '#3b82f6', 
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#ffffff',
+                        pointBorderColor: '#3b82f6',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        tension: 0.4, 
+                        yAxisID: 'y1' 
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: {
+                        labels: { font: { family: "'Poppins', sans-serif", size: 13 }, usePointStyle: true, boxWidth: 8 }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                        titleFont: { family: "'Poppins', sans-serif", size: 13 },
+                        bodyFont: { family: "'Poppins', sans-serif", size: 13 },
+                        padding: 10,
+                        cornerRadius: 8,
+                        displayColors: true
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { family: "'Poppins', sans-serif" } }
+                    },
+                    y: { 
+                        type: 'linear', display: true, position: 'left', 
+                        title: {display: true, text: 'Weight (kg)', font: { family: "'Poppins', sans-serif", weight: 600 }},
+                        grid: { borderDash: [5, 5], color: '#e2e8f0' }
+                    },
+                    y1: { 
+                        type: 'linear', display: true, position: 'right', 
+                        title: {display: true, text: 'BP (mmHg)', font: { family: "'Poppins', sans-serif", weight: 600 }}, 
+                        grid: {drawOnChartArea: false} 
+                    }
+                }
+            }
+        });
+
+        // --- 2. DATE VALIDATION (PAST ALLOWED, FUTURE BLOCKED) ---
+        const dateInput = document.getElementById('logDate');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('max', today); 
+
+        // --- 3. MODAL LOGIC WITH CSS TRANSITIONS ---
+        
+        /* Edit Modal */
+        function openEditModal(id, weight, sugar, sys, dia) {
+            document.getElementById('edit_id').value = id;
+            document.getElementById('edit_weight').value = weight;
+            document.getElementById('edit_sugar').value = (sugar === 'None') ? '' : sugar;
+            document.getElementById('edit_sys').value = sys;
+            document.getElementById('edit_dia').value = dia;
+            
+            const modal = document.getElementById('editModal');
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('show'), 10);
+        }
+
+        function closeEditModal() {
+            const modal = document.getElementById('editModal');
+            modal.classList.remove('show');
+            setTimeout(() => modal.style.display = 'none', 300);
+        }
+
+        /* Delete Modal */
+        function openDeleteModal(id) {
+            document.getElementById('delete_id').value = id;
+            
+            const modal = document.getElementById('deleteModal');
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('show'), 10);
+        }
+
+        function closeDeleteModal() {
+            const modal = document.getElementById('deleteModal');
+            modal.classList.remove('show');
+            setTimeout(() => modal.style.display = 'none', 300);
+        }
+
+        /* Universal Outside Click Handler */
+        function closeOnOutsideClick(event, modalId) {
+            if(event.target.id === modalId) {
+                if (modalId === 'editModal') closeEditModal();
+                if (modalId === 'deleteModal') closeDeleteModal();
+            }
+        }
+    </script>
+</body>
+</html>

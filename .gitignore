@@ -1,0 +1,12 @@
+# Ignore dataset images and raw data
+dataset/
+*.csv
+
+# Ignore large machine learning models
+*.pkl
+*.h5
+
+# Ignore Python cache and virtual environments
+__pycache__/
+venv/
+env/

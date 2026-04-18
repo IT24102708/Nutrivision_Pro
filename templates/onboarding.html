@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Setup Profile - NutriVision</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2ecc71;
+            --primary-dark: #27ae60;
+            --secondary: #2c3e50;
+            --text-main: #334155;
+            --text-muted: #64748b;
+        }
+
+        body { 
+            font-family: 'Poppins', 'Segoe UI', sans-serif; 
+            background: linear-gradient(135deg, #e8f5e9 0%, #f4f6f9 100%); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        
+        .container { 
+            background: white; 
+            padding: 45px 40px; 
+            border-radius: 16px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08); 
+            width: 100%;
+            max-width: 500px; 
+            border: 1px solid rgba(255,255,255,0.5);
+            box-sizing: border-box;
+        }
+
+        .header-icon {
+            width: 60px; height: 60px; background: #e8f8f5; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8em; color: var(--primary); margin: 0 auto 15px;
+        }
+
+        h2 { text-align: center; color: var(--secondary); margin-top: 0; margin-bottom: 5px; font-weight: 700; font-size: 24px;}
+        p { text-align: center; color: var(--text-muted); margin-top: 0; margin-bottom: 30px; font-size: 14px;}
+        
+        label { font-weight: 600; color: var(--secondary); margin-top: 15px; display: block; margin-bottom: 5px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;}
+        
+        /* Input Groups & Icons */
+        .input-group { position: relative; }
+        .input-group i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            font-size: 14px;
+            transition: 0.3s;
+            pointer-events: none;
+        }
+
+        input, select { 
+            width: 100%; 
+            padding: 12px 12px 12px 38px; 
+            border: 2px solid #edf2f7; 
+            border-radius: 8px; 
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            box-sizing: border-box; 
+            background-color: #f8fafc;
+            color: var(--text-main);
+            transition: 0.2s ease;
+            appearance: none;
+        }
+        
+        input:focus, select:focus { 
+            border-color: var(--primary); 
+            outline: none; 
+            background: white;
+            box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.15); 
+        }
+
+        input:focus + i, select:focus + i, .input-group:focus-within i { color: var(--primary); }
+        
+        .select-group::after {
+            content: '\f0d7';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            pointer-events: none;
+        }
+
+        /* The Green Save Button */
+        .btn-save { 
+            width: 100%; 
+            padding: 14px; 
+            background: linear-gradient(135deg, #2ecc71, #27ae60); 
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            font-size: 16px; 
+            font-weight: 700; 
+            margin-top: 30px; 
+            cursor: pointer; 
+            transition: 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-save:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(46, 204, 113, 0.35); }
+        
+        /* Layout Helper for Side-by-Side inputs */
+        .row { display: flex; gap: 20px; }
+        .col { flex: 1; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header-icon"><i class="fas fa-hand-sparkles"></i></div>
+        <h2>Welcome to NutriVision!</h2>
+        <p>Since you are a new patient, let's set up your health profile.</p>
+
+        <form action="/onboarding" method="POST" onsubmit="return validateForm()">
+            
+            <div class="row">
+                <div class="col">
+                    <label>Date of Birth</label>
+                    <div class="input-group">
+                        <input type="date" name="dob" id="dobInput" required>
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                </div>
+                <div class="col">
+                    <label>Gender</label>
+                    <div class="input-group select-group">
+                        <select name="gender" required>
+                            <option value="" disabled selected>Select...</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                        <i class="fas fa-venus-mars"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <label>Height (cm)</label>
+                    <div class="input-group">
+                        <input type="number" name="height" step="0.1" min="50" required placeholder="170">
+                        <i class="fas fa-ruler-vertical"></i>
+                    </div>
+                </div>
+                <div class="col">
+                    <label>Weight (kg)</label>
+                    <div class="input-group">
+                        <input type="number" name="weight" step="0.1" min="10" required placeholder="70.5">
+                        <i class="fas fa-weight"></i>
+                    </div>
+                </div>
+            </div>
+
+            <label>Dietary Preference</label>
+            <div class="input-group select-group">
+                <select name="diet_preference" required>
+                    <option value="No Preference">No Preference</option>
+                    <option value="Vegetarian">Vegetarian</option>
+                    <option value="Vegan">Vegan</option>
+                    <option value="Keto">Keto</option>
+                    <option value="Paleo">Paleo</option>
+                    <option value="Gluten-Free">Gluten-Free</option>
+                </select>
+                <i class="fas fa-leaf"></i>
+            </div>
+
+            <label>Health Goal</label>
+            <div class="input-group select-group">
+                <select name="diet_goal" required>
+                    <option value="Lose weight">Lose weight</option>
+                    <option value="Gain weight">Gain weight</option>
+                    <option value="Maintain weight">Maintain weight</option>
+                    <option value="Build muscle">Build muscle</option>
+                </select>
+                <i class="fas fa-bullseye"></i>
+            </div>
+
+            <label>Allergies (Optional)</label>
+            <div class="input-group">
+                <input type="text" name="allergies" placeholder="e.g. Peanuts, Shellfish">
+                <i class="fas fa-shield-virus"></i>
+            </div>
+
+            <button type="submit" class="btn-save">Save Profile & Start <i class="fas fa-arrow-right"></i></button>
+        </form>
+    </div>
+
+    <script>
+        // Set the maximum date to today so users can't pick a future date of birth
+        document.addEventListener('DOMContentLoaded', () => {
+            const dobInput = document.getElementById('dobInput');
+            const today = new Date().toISOString().split('T')[0];
+            dobInput.setAttribute('max', today);
+        });
+
+        function validateForm() {
+            let height = parseFloat(document.getElementsByName("height")[0].value);
+            let weight = parseFloat(document.getElementsByName("weight")[0].value);
+            
+            // Calculate age dynamically from the DOB input
+            let dobValue = document.getElementById("dobInput").value;
+            let dobDate = new Date(dobValue);
+            let today = new Date();
+            let age = today.getFullYear() - dobDate.getFullYear();
+            let m = today.getMonth() - dobDate.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < dobDate.getDate())) {
+                age--;
+            }
+
+            // 1. Check for Negatives
+            if (height < 0 || weight < 0 || age < 0) {
+                alert("Error: You cannot enter negative numbers or a future date.");
+                return false; // Stop!
+            }
+            
+            // 2. Check for Realistic Ranges
+            if (height < 50 || height > 300) {
+                 alert("Error: Please enter a realistic height (50cm - 300cm).");
+                 return false;
+            }
+            if (age > 120) {
+                 alert("Error: Please enter a realistic Date of Birth.");
+                 return false;
+            }
+
+            return true; // Good to go!
+        }
+    </script>
+
+</body>
+</html>

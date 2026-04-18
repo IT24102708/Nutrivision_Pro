@@ -1,0 +1,7 @@
+{
+    "test_loss": 0.702534556388855,
+    "test_accuracy": 0.7818182110786438,
+    "weighted_precision": 0.7950099862586161,
+    "weighted_recall": 0.7818181818181819,
+    "weighted_f1": 0.7763647113543819
+}

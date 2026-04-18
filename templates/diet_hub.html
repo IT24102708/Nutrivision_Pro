@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Diet Hub - NutriVision</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2ecc71;
+            --primary-dark: #27ae60;
+            --primary-gradient: linear-gradient(135deg, #2ecc71, #27ae60);
+            --secondary: #2c3e50;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --bg-light: #f4f7f6;
+            --shadow-sm: 0 4px 10px rgba(0,0,0,0.05);
+            --shadow-md: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        body { 
+            font-family: 'Poppins', 'Segoe UI', sans-serif; 
+            background: var(--bg-light); 
+            margin: 0; 
+            padding: 30px 20px; 
+            color: var(--text-main);
+            font-size: 15px; 
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .container { max-width: 1000px; margin: 0 auto; }
+        
+        .back-link {
+            text-decoration: none; 
+            color: var(--text-muted); 
+            font-weight: 600; 
+            margin-bottom: 20px; 
+            display: inline-flex; 
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+            font-size: 0.95em;
+        }
+        .back-link:hover { color: var(--primary); transform: translateX(-3px); }
+
+        /* --- PROFILE BAR --- */
+        .profile-bar {
+            background: white; 
+            padding: 20px 30px; 
+            border-radius: 12px;
+            display: flex; 
+            justify-content: space-around;
+            box-shadow: var(--shadow-sm); 
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary);
+            border-top: 1px solid #eee;
+            border-right: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+        .stat-box { text-align: center; }
+        .stat-val { font-size: 1.6em; font-weight: 700; color: var(--secondary); line-height: 1.2;}
+        .stat-label { color: var(--text-muted); font-size: 0.85em; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px; margin-top: 5px;}
+
+        /* --- SCAN ZONE --- */
+        .scan-zone {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white; 
+            padding: 40px; 
+            border-radius: 15px; 
+            text-align: center;
+            margin-bottom: 40px; 
+            box-shadow: 0 10px 25px rgba(30, 41, 59, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .scan-zone::before {
+            content: '\f030';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: -20px;
+            bottom: -40px;
+            font-size: 12em;
+            color: white;
+            opacity: 0.03;
+            transform: rotate(-15deg);
+        }
+        .scan-zone h1 { margin: 0 0 10px 0; font-size: 2em; font-weight: 700; position: relative; z-index: 2;}
+        .scan-zone p { margin: 0 0 20px 0; color: #cbd5e1; font-size: 1.05em; position: relative; z-index: 2;}
+        
+        .upload-btn {
+            background: linear-gradient(135deg, #f1c40f, #f39c12); 
+            color: white; 
+            padding: 12px 35px;
+            border: none; 
+            border-radius: 50px; 
+            font-weight: 700; 
+            font-size: 1.05em;
+            cursor: pointer; 
+            transition: all 0.2s ease; 
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.3);
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .upload-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(243, 156, 18, 0.4); }
+
+        /* --- DETECTED ITEM GLASS BOX --- */
+        .detected-box {
+            margin-top: 30px; 
+            text-align: left; 
+            background: rgba(255, 255, 255, 0.1); 
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 20px 25px; 
+            border-radius: 12px;
+            position: relative;
+            z-index: 2;
+            display: inline-block;
+            min-width: 50%;
+        }
+        .detected-box h2 { margin: 0; color: #fff; font-size: 1.4em; font-weight: 600; display: flex; align-items: center; gap: 10px;}
+        .detected-box h2 i { color: var(--primary); }
+        .detected-stats { display: flex; gap: 20px; margin-top: 12px; font-size: 1.05em; color: #f8fafc; font-weight: 500;}
+        .detected-stats div { background: rgba(0,0,0,0.2); padding: 5px 12px; border-radius: 6px; }
+
+        /* --- RESULTS GRID --- */
+        .results-section h2 { color: var(--secondary); text-align: center; font-size: 1.8em; margin-bottom: 25px; font-weight: 700;}
+        .results-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 20px; 
+        }
+        .day-card { 
+            background: white; 
+            border-radius: 12px; 
+            overflow: hidden; 
+            box-shadow: var(--shadow-sm); 
+            border: 1px solid #eee;
+            transition: 0.2s;
+        }
+        .day-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: rgba(46, 204, 113, 0.3); }
+        
+        .day-header { 
+            background: #f8fafc; 
+            color: var(--secondary); 
+            padding: 15px; 
+            font-weight: 700; 
+            text-align: center; 
+            border-bottom: 1px solid #eee;
+            font-size: 1.1em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .meal-row { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            padding: 15px; 
+            border-bottom: 1px solid #f8fafc; 
+        }
+        .meal-row:last-child { border-bottom: none; }
+        .meal-type { font-weight: 600; color: var(--text-muted); font-size: 0.9em; display: flex; align-items: center; gap: 6px;}
+        .meal-name { color: var(--primary-dark); font-weight: 600; font-size: 0.95em; text-align: right; max-width: 60%; line-height: 1.3;}
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="/home" class="back-link">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+
+        <div class="profile-bar">
+            <div class="stat-box">
+                <div class="stat-val">{{ profile.bmr }} kcal</div>
+                <div class="stat-label">Your Daily BMR</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val">{{ profile.diet_preference or 'Balanced' }}</div>
+                <div class="stat-label">Diet Type</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val">{{ profile.allergies or 'None' }}</div>
+                <div class="stat-label">Allergies</div>
+            </div>
+        </div>
+
+        <div class="scan-zone">
+            <h1><i class="fas fa-camera"></i> AI Fridge Scanner</h1>
+            <p>Upload a photo of your fridge or pantry ingredients to generate a custom meal plan.</p>
+            
+            <form action="/analyze_fridge" method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="current_bmr" value="{{ profile.bmr }}">
+                <input type="file" name="image" id="fileInput" style="display: none;" onchange="form.submit()">
+                <button type="button" class="upload-btn" onclick="document.getElementById('fileInput').click()">
+                    <i class="fas fa-cloud-upload-alt"></i> Upload Photo
+                </button>
+            </form>
+
+            {% if detected_item %}
+            <div class="detected-box">
+                <h2><i class="fas fa-check-circle"></i> Detected: {{ detected_item }}</h2>
+                <div class="detected-stats">
+                    <div>🔥 {{ nutrition_info.calories }} kcal</div>
+                    <div>🥩 {{ nutrition_info.protein }}g Protein</div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        {% if plan %}
+        <div class="results-section">
+            <h2>📅 AI Generated Weekly Plan</h2>
+            <div class="results-grid">
+                {% for day, meals in plan.items() %}
+                <div class="day-card">
+                    <div class="day-header">{{ day }}</div>
+                    <div class="meal-row">
+                        <span class="meal-type"><span style="font-size: 1.2em;">🍳</span> Breakfast</span> 
+                        <span class="meal-name">{{ meals.breakfast.name }}</span>
+                    </div>
+                    <div class="meal-row">
+                        <span class="meal-type"><span style="font-size: 1.2em;">🥗</span> Lunch</span> 
+                        <span class="meal-name">{{ meals.lunch.name }}</span>
+                    </div>
+                    <div class="meal-row">
+                        <span class="meal-type"><span style="font-size: 1.2em;">🍲</span> Dinner</span> 
+                        <span class="meal-name">{{ meals.dinner.name }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+Flask
+pandas
+numpy
+mysql-connector-python
+scikit-learn
+Pillow
+tensorflow

@@ -1,0 +1,312 @@
+{
+    "apple": {
+        "train": 48,
+        "val": 10,
+        "test": 10
+    },
+    "banana": {
+        "train": 52,
+        "val": 11,
+        "test": 11
+    },
+    "beef": {
+        "train": 321,
+        "val": 69,
+        "test": 69
+    },
+    "beetroot": {
+        "train": 62,
+        "val": 13,
+        "test": 13
+    },
+    "bell pepper": {
+        "train": 62,
+        "val": 13,
+        "test": 14
+    },
+    "blueberry": {
+        "train": 42,
+        "val": 9,
+        "test": 9
+    },
+    "bokchoy": {
+        "train": 42,
+        "val": 9,
+        "test": 9
+    },
+    "bread": {
+        "train": 42,
+        "val": 9,
+        "test": 9
+    },
+    "broccoli": {
+        "train": 42,
+        "val": 9,
+        "test": 9
+    },
+    "cabbage": {
+        "train": 63,
+        "val": 14,
+        "test": 13
+    },
+    "capsicum": {
+        "train": 60,
+        "val": 13,
+        "test": 13
+    },
+    "carrot": {
+        "train": 57,
+        "val": 12,
+        "test": 13
+    },
+    "cauliflower": {
+        "train": 55,
+        "val": 12,
+        "test": 11
+    },
+    "celery": {
+        "train": 43,
+        "val": 9,
+        "test": 9
+    },
+    "cheese": {
+        "train": 42,
+        "val": 9,
+        "test": 9
+    },
+    "chicken": {
+        "train": 107,
+        "val": 23,
+        "test": 23
+    },
+    "chilli pepper": {
+        "train": 61,
+        "val": 13,
+        "test": 13
+    },
+    "cod": {
+        "train": 42,
+        "val": 9,
+        "test": 9
+    },
+    "corn": {
+        "train": 59,
+        "val": 13,
+        "test": 13
+    },
+    "crab": {
+        "train": 42,
+        "val": 9,
+        "test": 9
+    },
+    "cucumber": {
+        "train": 63,
+        "val": 14,
+        "test": 13
+    },
+    "eggplant": {
+        "train": 58,
+        "val": 12,
+        "test": 13
+    },
+    "flour": {
+        "train": 42,
+        "val": 9,
+        "test": 9
+    },
+    "garlic": {
+        "train": 63,
+        "val": 14,
+        "test": 13
+    },
+    "ginger": {
+        "train": 47,
+        "val": 10,
+        "test": 10
+    },
+    "grapes": {
+        "train": 69,
+        "val": 15,
+        "test": 14
+    },
+    "greenbeans": {
+        "train": 42,
+        "val": 9,
+        "test": 9
+    },
+    "jalepeno": {
+        "train": 62,
+        "val": 13,
+        "test": 13
+    },
+    "kale": {
+        "train": 43,
+        "val": 9,
+        "test": 9
+    },
+    "kiwi": {
+        "train": 62,
+        "val": 13,
+        "test": 13
+    },
+    "leek": {
+        "train": 42,
+        "val": 9,
+        "test": 9
+    },
+    "lemon": {
+        "train": 52,
+        "val": 11,
+        "test": 12
+    },
+    "lettuce": {
+        "train": 67,
+        "val": 14,
+        "test": 15
+    },
+    "mango": {
+        "train": 57,
+        "val": 12,
+        "test": 13
+    },
+    "mushrooms": {
+        "train": 42,
+        "val": 9,
+        "test": 9
+    },
+    "oil": {
+        "train": 42,
+        "val": 9,
+        "test": 9
+    },
+    "okra": {
+        "train": 46,
+        "val": 10,
+        "test": 9
+    },
+    "onion": {
+        "train": 66,
+        "val": 14,
+        "test": 14
+    },
+    "orange": {
+        "train": 48,
+        "val": 10,
+        "test": 11
+    },
+    "paprika": {
+        "train": 57,
+        "val": 12,
+        "test": 13
+    },
+    "peach": {
+        "train": 42,
+        "val": 9,
+        "test": 9
+    },
+    "pear": {
+        "train": 62,
+        "val": 13,
+        "test": 13
+    },
+    "peas": {
+        "train": 66,
+        "val": 14,
+        "test": 15
+    },
+    "pineapple": {
+        "train": 68,
+        "val": 15,
+        "test": 14
+    },
+    "pomegranate": {
+        "train": 55,
+        "val": 12,
+        "test": 12
+    },
+    "potato": {
+        "train": 54,
+        "val": 12,
+        "test": 11
+    },
+    "pumpkin": {
+        "train": 45,
+        "val": 10,
+        "test": 9
+    },
+    "raddish": {
+        "train": 56,
+        "val": 12,
+        "test": 12
+    },
+    "rice": {
+        "train": 42,
+        "val": 9,
+        "test": 9
+    },
+    "salmon": {
+        "train": 43,
+        "val": 9,
+        "test": 9
+    },
+    "shrimp": {
+        "train": 43,
+        "val": 9,
+        "test": 10
+    },
+    "soy beans": {
+        "train": 68,
+        "val": 15,
+        "test": 14
+    },
+    "spinach": {
+        "train": 65,
+        "val": 14,
+        "test": 14
+    },
+    "strawberry": {
+        "train": 43,
+        "val": 9,
+        "test": 10
+    },
+    "sweetcorn": {
+        "train": 62,
+        "val": 13,
+        "test": 14
+    },
+    "sweetpotato": {
+        "train": 48,
+        "val": 10,
+        "test": 10
+    },
+    "tomato": {
+        "train": 64,
+        "val": 14,
+        "test": 13
+    },
+    "tuna": {
+        "train": 42,
+        "val": 9,
+        "test": 9
+    },
+    "turnip": {
+        "train": 66,
+        "val": 14,
+        "test": 15
+    },
+    "watermelon": {
+        "train": 59,
+        "val": 13,
+        "test": 12
+    },
+    "yam": {
+        "train": 43,
+        "val": 9,
+        "test": 9
+    },
+    "zucchini": {
+        "train": 45,
+        "val": 10,
+        "test": 9
+    }
+}

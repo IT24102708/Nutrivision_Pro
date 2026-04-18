@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - NutriVision</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: linear-gradient(135deg, #35c609 0%, #043279 100%);
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+            position: relative;
+            padding: 20px;
+        }
+
+        /* --- THE BACK BUTTON --- */
+        .back-btn {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            background: white;
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 10px 24px;
+            border-radius: 50px;
+            border: 2px solid #e0e7e3;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 10;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .back-btn:hover { 
+            border-color: #0052D4; 
+            color: #0052D4;
+            box-shadow: 0 8px 20px rgba(0, 82, 212, 0.15);
+        }
+
+        /* --- THE SPLIT CARD CONTAINER --- */
+        .card-container {
+            display: flex;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 900px;
+            min-height: 550px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- LEFT PANEL (Blue Gradient) --- */
+        .left-panel {
+            flex: 0 0 40%;
+            background: linear-gradient(135deg, #89d70a 0%, #4364F7 50%, #6FB1FC 100%);
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Simulating the cloud/wave border from the image using CSS circles */
+        .left-panel::after {
+            content: '';
+            position: absolute;
+            right: -20px;
+            top: 10%;
+            width: 40px;
+            height: 80%;
+            background: white;
+            border-radius: 50px;
+            filter: blur(2px);
+            opacity: 0.1;
+        }
+
+        .left-panel h3 {
+            font-size: 18px;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        .logo-circle {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            color: #0052D4;
+            margin-bottom: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .left-panel h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 0 20px 0;
+            letter-spacing: 1px;
+        }
+
+        .left-panel p {
+            font-size: 12px;
+            line-height: 1.6;
+            opacity: 0.85;
+            max-width: 250px;
+        }
+
+        /* --- RIGHT PANEL (The Form) --- */
+        .right-panel {
+            flex: 0 0 60%;
+            padding: 50px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right-panel h2 {
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 30px;
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        /* --- FORM INPUTS (Underlined Style) --- */
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 12px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        input, select { 
+            width: 100%; 
+            padding: 8px 25px 8px 0; 
+            border: none; 
+            border-bottom: 2px solid #eaeaea; 
+            background: transparent;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: #555;
+            transition: all 0.3s ease;
+            appearance: none;
+        }
+        
+        input:focus, select:focus { 
+            outline: none; 
+            border-bottom-color: #0052D4; 
+        }
+
+        input::placeholder { color: #ccc; font-weight: 300; }
+
+        /* Invalid styling to visually show regex failure */
+        input:invalid:not(:placeholder-shown) {
+            border-bottom-color: #e74c3c;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6FB1FC;
+            font-size: 12px;
+            pointer-events: none;
+        }
+
+        .select-icon {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ccc;
+            font-size: 12px;
+            pointer-events: none;
+        }
+
+        /* --- TERMS CHECKBOX --- */
+        .terms-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 25px;
+            margin-bottom: 25px;
+            font-size: 12px;
+            color: #777;
+        }
+        .terms-group input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+            accent-color: #0052D4;
+        }
+        .terms-group a {
+            color: #0052D4;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* --- BUTTONS --- */
+        .btn-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-signup { 
+            background: linear-gradient(135deg, #0052D4 0%, #4364F7 100%); 
+            color: white; 
+            border: none; 
+            padding: 12px 35px;
+            border-radius: 50px; 
+            cursor: pointer; 
+            font-size: 14px; 
+            font-weight: 600; 
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 82, 212, 0.3);
+        }
+        .btn-signup:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 8px 20px rgba(0, 82, 212, 0.4); 
+        }
+        
+        .btn-signin { 
+            background: white;
+            color: #777; 
+            text-decoration: none; 
+            padding: 11px 35px;
+            border-radius: 50px; 
+            border: 1px solid #ccc;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-signin:hover { 
+            color: #0052D4; 
+            border-color: #0052D4; 
+        }
+
+        .hidden { display: none; }
+        #doctorFields { animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            .card-container {
+                flex-direction: column;
+                max-width: 450px;
+            }
+            .left-panel {
+                padding: 40px 20px;
+            }
+            .right-panel {
+                padding: 40px 30px;
+            }
+            .back-btn {
+                top: 15px;
+                left: 15px;
+                padding: 8px 16px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="/" class="back-btn"><i class="fas fa-arrow-left"></i> Back</a>
+
+    <div class="card-container">
+        
+        <div class="left-panel">
+            <h3>Welcome to</h3>
+            <div class="logo-circle">
+                <i class="fas fa-leaf" style="color: #2ecc71;"></i>
+            </div>
+            <h1>NutriVision</h1>
+            <p>Join our intelligent health ecosystem. Track your diet, connect with verified professionals, and achieve your goals with data-driven insights.</p>
+        </div>
+
+        <div class="right-panel">
+            <h2>Create your account</h2>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div style="margin-bottom: 20px; padding: 10px; border-radius: 5px; font-size: 13px; text-align: center;
+                             background-color: {% if category == 'error' %}#fef2f2{% else %}#f0fdf4{% endif %};
+                             color: {% if category == 'error' %}#ef4444{% else %}#16a34a{% endif %};
+                             border: 1px solid {% if category == 'error' %}#fecaca{% else %}#bbf7d0{% endif %};">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form action="/register" method="POST">
+                
+                <div class="input-group">
+                    <label>Name</label>
+                    <div class="input-wrapper">
+                        <input type="text" name="name" placeholder="Enter your name" required>
+                        <i class="fas fa-check input-icon"></i>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label>E-mail Address</label>
+                    <div class="input-wrapper">
+                        <input type="email" name="email" placeholder="Enter your email" required>
+                        <i class="fas fa-check input-icon"></i>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" name="password" placeholder="Enter your password" 
+                               pattern="(?=.*[A-Za-z])(?=.*\d)(?=.*[\W_]).{8,}"
+                               title="Password must be at least 8 characters long, containing letters, numbers, and symbols." required>
+                        <i class="fas fa-check input-icon"></i>
+                    </div>
+                    <small style="color: #999; font-size: 11px; margin-top: 6px; display: block;">
+                        Must be at least 8 characters with letters, numbers & symbols.
+                    </small>
+                </div>
+
+                <div class="input-group">
+                    <label>I am a:</label>
+                    <div class="input-wrapper">
+                        <select name="role" id="roleSelector" onchange="toggleFields()" required>
+                            <option value="patient">Patient</option>
+                            <option value="doctor">Doctor</option>
+                            <option value="nutritionist">Nutritionist</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                        <i class="fas fa-chevron-down select-icon"></i>
+                    </div>
+                </div>
+
+                <div id="doctorFields" class="hidden">
+                    <div class="input-group">
+                        <label style="color: #0052D4;">Specialization</label>
+                        <div class="input-wrapper">
+                            <select name="specialization">
+                                <option value="General Physician">General Physician</option>
+                                <option value="Dietitian">Dietitian</option>
+                                <option value="Endocrinologist">Endocrinologist</option>
+                                <option value="Cardiologist">Cardiologist</option>
+                                <option value="Diabetologist">Diabetologist</option>
+                                <option value="Internal Medicine Specialist">Internal Medicine Specialist</option>
+                            </select>
+                            <i class="fas fa-chevron-down select-icon"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="terms-group">
+                    <input type="checkbox" required>
+                    <label style="margin: 0; font-weight: 400;">By Signing Up, I agree with <a href="#">Terms & Conditions</a></label>
+                </div>
+
+                <div class="btn-row">
+                    <button type="submit" class="btn-signup">Sign Up</button>
+                    <a href="/login" class="btn-signin">Sign In</a>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleFields() {
+            var role = document.getElementById("roleSelector").value;
+            var doctorDiv = document.getElementById("doctorFields");
+            
+            if (role === "doctor") {
+                doctorDiv.style.display = "block";
+            } else {
+                doctorDiv.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
